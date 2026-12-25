@@ -1,0 +1,20 @@
+# Python bytecode / caches. The .pyc header embeds a source hash/mtime
+# that changes on every interpreter run even when the compiled code is
+# identical, so committing these produces spurious no-op diffs on every
+# CI cycle that runs `git add -A` (see agent/own-model-development).
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# CI-generated evidence/report artifacts (uploaded as workflow artifacts,
+# never meant to be committed to the tree).
+.maintenance-report/
+agent-evidence/
+audit-report/
+model-evidence/
+
+# Local editor/OS noise.
+.DS_Store
+*.swp
